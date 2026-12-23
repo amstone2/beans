@@ -23,7 +23,7 @@ import androidx.compose.ui.window.Dialog
 import beans.composeapp.generated.resources.Res
 import beans.composeapp.generated.resources.ic_add
 import org.beans.BeansAppDatabase
-import org.beans.db.BeansDataSource
+import org.beans.db.PurchasesDataSource
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
@@ -77,13 +77,14 @@ private fun BeansForm(database: BeansAppDatabase) {
         Spacer(Modifier.height(16.dp))
         Button(
             onClick = {
-                val beansDataSource = BeansDataSource(database)
-                beansDataSource.addBean(
-                    dateAdded = "2026-05-08",
-                    roastedDate = null,
+                val purchasesDataSource = PurchasesDataSource(database)
+                purchasesDataSource.addPurchase(
                     brand = brand,
                     product = product,
-                    roastLevel = roastLevel.ifBlank { null }
+                    roastLevel = roastLevel.trim().ifEmpty { null },
+                    purchasedDate = "2026-05-08",
+                    roastedDate = null,
+                    rating = null
                 )
                 brand = ""
                 product = ""

@@ -1,4 +1,4 @@
-package org.notes.db
+package org.beans.db
 
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList

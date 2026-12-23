@@ -19,15 +19,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.beans.BeansAppDatabase
-import org.beans.db.BeansDataSource
+import org.beans.db.PurchasesDataSource
 
 @Composable
 fun BeansList(database: BeansAppDatabase, innerPadding: PaddingValues) {
-    val dataSource = remember(database) { BeansDataSource(database) }
-    val beans by remember(dataSource) { dataSource.getaAllBeans() }
+    val dataSource = remember(database) { PurchasesDataSource(database) }
+    val purchases by remember(dataSource) { dataSource.getAllPurchases() }
         .collectAsState(initial = emptyList())
 
-    if (beans.isEmpty()) {
+    if (purchases.isEmpty()) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -43,18 +43,18 @@ fun BeansList(database: BeansAppDatabase, innerPadding: PaddingValues) {
                 .padding(innerPadding)
                 .padding(16.dp)
         ) {
-            items(items = beans, key = { it.beanId }) { bean ->
+            items(items = purchases, key = { it.purchaseId }) { purchase ->
                 Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         Text(
-                            "${bean.brand} – ${bean.product}",
+                            "${purchase.brand} – ${purchase.product}",
                             style = MaterialTheme.typography.titleMedium
                         )
-                        bean.roastLevel?.let {
+                        purchase.roastLevel?.let {
                             Text("Roast: $it", style = MaterialTheme.typography.bodySmall)
                         }
                         Text(
-                            "Added: ${bean.dateAdded}",
+                            "Purchased: ${purchase.purchasedDate}",
                             style = MaterialTheme.typography.bodySmall
                         )
                     }

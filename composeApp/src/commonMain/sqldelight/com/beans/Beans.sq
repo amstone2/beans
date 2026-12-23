@@ -1,30 +1,33 @@
 CREATE TABLE Beans (
     beanId INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    dateAdded TEXT NOT NULL,
-    roastedDate TEXT,
-    brand TEXT NOT NULL,
-    product TEXT NOT NULL,
-    roastLevel TEXT
+    brand TEXT NOT NULL COLLATE NOCASE,
+    product TEXT NOT NULL COLLATE NOCASE,
+    roastLevel TEXT,
+    UNIQUE(brand, product)
 );
 
 selectAll:
-SELECT beanId, dateAdded, roastedDate, brand, product, roastLevel FROM Beans;
+SELECT beanId, brand, product, roastLevel FROM Beans;
 
 selectById:
-SELECT beanId, dateAdded, roastedDate, brand, product, roastLevel FROM Beans WHERE beanId = ?;
+SELECT beanId, brand, product, roastLevel FROM Beans WHERE beanId = ?;
+
+selectByBrandAndProduct:
+SELECT beanId, brand, product, roastLevel FROM Beans WHERE brand = ? AND product = ?;
 
 insert:
-INSERT INTO Beans (dateAdded, roastedDate, brand, product, roastLevel)
-VALUES (?, ?, ?, ?, ?);
+INSERT INTO Beans (brand, product, roastLevel)
+VALUES (?, ?, ?);
 
 update:
 UPDATE Beans SET
-    dateAdded = ?,
-    roastedDate = ?,
     brand = ?,
     product = ?,
     roastLevel = ?
 WHERE beanId = ?;
+
+updateRoastLevel:
+UPDATE Beans SET roastLevel = ? WHERE beanId = ?;
 
 delete:
 DELETE FROM Beans WHERE beanId = ?;

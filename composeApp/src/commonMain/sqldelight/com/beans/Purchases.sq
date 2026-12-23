@@ -1,0 +1,40 @@
+CREATE TABLE Purchases (
+    purchaseId INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    beanId INTEGER NOT NULL,
+    purchasedDate TEXT NOT NULL,
+    roastedDate TEXT,
+    rating INTEGER CHECK(rating >= 0 AND rating <= 10),
+    FOREIGN KEY (beanId) REFERENCES Beans(beanId) ON DELETE CASCADE
+);
+
+CREATE INDEX purchasesBeanId ON Purchases(beanId);
+
+selectAllWithBean:
+SELECT
+    Purchases.purchaseId,
+    Purchases.beanId,
+    Beans.brand,
+    Beans.product,
+    Beans.roastLevel,
+    Purchases.purchasedDate,
+    Purchases.roastedDate,
+    Purchases.rating
+FROM Purchases
+JOIN Beans ON Beans.beanId = Purchases.beanId
+ORDER BY Purchases.purchasedDate DESC, Purchases.purchaseId DESC;
+
+selectByBeanId:
+SELECT purchaseId, beanId, purchasedDate, roastedDate, rating
+FROM Purchases
+WHERE beanId = ?
+ORDER BY purchasedDate DESC, purchaseId DESC;
+
+insert:
+INSERT INTO Purchases (beanId, purchasedDate, roastedDate, rating)
+VALUES (?, ?, ?, ?);
+
+updateRating:
+UPDATE Purchases SET rating = ? WHERE purchaseId = ?;
+
+delete:
+DELETE FROM Purchases WHERE purchaseId = ?;
