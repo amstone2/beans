@@ -10,15 +10,11 @@ class BeansDataSource(db: BeansAppDatabase) {
 
     private val beans = db.beansQueries
 
-    fun addBean(dateAdded: String,
-               roastedDate: String?,
-               brand: String,
+    fun addBean(brand: String,
                product: String,
                roastLevel: String?
     ) {
         beans.insert(
-            dateAdded = dateAdded,
-            roastedDate = roastedDate,
             brand = brand,
             product = product,
             roastLevel = roastLevel,
@@ -28,16 +24,12 @@ class BeansDataSource(db: BeansAppDatabase) {
     fun getaAllBeans() = beans.selectAll().asFlow().mapToList(Dispatchers.IO)
 
     fun updateBean(beanId: Long,
-                   dateAdded: String,
-                roastedDate: String?,
-                brand: String,
-                product: String,
-                roastLevel: String
+                   brand: String,
+                   product: String,
+                   roastLevel: String?
     ) {
         beans.update(
             beanId = beanId,
-            dateAdded = dateAdded,
-            roastedDate = roastedDate,
             brand = brand,
             product = product,
             roastLevel = roastLevel

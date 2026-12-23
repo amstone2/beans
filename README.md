@@ -1,6 +1,6 @@
 # beans
 
-A coffee bean tracker. Logs beans you own, brews you've pulled, and ratings from each taster. Built as a Kotlin Multiplatform app running on Android and iOS, with shared UI via Compose Multiplatform.
+A coffee bean tracker. Logs beans you own, each time you've bought them with a rating for that bag, and brews you've pulled. Built as a Kotlin Multiplatform app running on Android and iOS, with shared UI via Compose Multiplatform.
 
 ## Stack
 

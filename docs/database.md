@@ -1,57 +1,67 @@
 # Database
 
-Starting with the Bean table only. Espresso shots and drip brews can be added later.
+A bean is the coffee itself. A purchase is one time you bought it, so buying the same coffee again adds a purchase, not another bean. A recipe is one way you brewed a purchase.
 
 ## Schema
 
-### Bean
-| Column      | Type    | Notes                    |
-| ----------- | ------- | ------------------------ |
-| id          | integer | unique identifier        |
-| dateAdded   | text    |                          |
-| roastedDate | text    | nullable                 |
-| brand       | text    |                          |
-| product     | text    |                          |
-| roastLevel  | text    | nullable; e.g. light, medium, dark |
+### Beans
+| Column     | Type    | Notes                              |
+| ---------- | ------- | ---------------------------------- |
+| beanId     | integer | unique identifier                  |
+| brand      | text    |                                    |
+| product    | text    |                                    |
+| roastLevel | text    | nullable; e.g. light, medium, dark |
 
-### BeanFlavorTag
+`(brand, product)` has a UNIQUE constraint that ignores letter case, so each coffee is stored once.
+
+### Purchases
+| Column        | Type    | Notes                 |
+| ------------- | ------- | --------------------- |
+| purchaseId    | integer | unique identifier     |
+| beanId        | integer | links to Beans.beanId |
+| purchasedDate | text    | YYYY-MM-DD            |
+| roastedDate   | text    | nullable; YYYY-MM-DD  |
+| rating        | integer | nullable; 0–10        |
+
+Each purchase has its own rating, so different bags of the same coffee can score differently.
+
+### Notes
 | Column | Type    | Notes                       |
 | ------ | ------- | --------------------------- |
-| id     | integer | unique identifier           |
-| beanId | integer | links to Bean.id            |
+| noteId | integer | unique identifier           |
+| beanId | integer | links to Beans.beanId       |
 | tag    | text    | e.g. "chocolate", "caramel" |
 
 `(beanId, tag)` has a UNIQUE constraint — duplicate tags per bean are rejected at the DB level.
 
-### BeanRating
-| Column | Type    | Notes                          |
-| ------ | ------- | ------------------------------ |
-| id     | integer | unique identifier              |
-| beanId | integer | links to Bean.id               |
-| person | text    | who gave the rating            |
-| rating | integer | 1–10                           |
+### Recipes
+| Column       | Type    | Notes                         |
+| ------------ | ------- | ----------------------------- |
+| recipeId     | integer | unique identifier             |
+| purchaseId   | integer | links to Purchases.purchaseId |
+| grindSize    | real    | grinder setting, e.g. 10.5    |
+| temperatureC | real    | nullable; water temp in °C    |
+| gramsIn      | real    | nullable; ground coffee used  |
+| gramsOut     | real    | nullable; brewed coffee made  |
+| seconds      | integer | nullable; brew time           |
 
-Ratings are per-person rather than a single value on the bean. Both beanId FK columns cascade on delete.
+A purchase can have many recipes.
+
+All FK columns cascade on delete: deleting a bean also deletes its purchases and notes, and deleting a purchase also deletes its recipes.
 
 ## Example Query
 
-Get all info for a bean including its flavor tags and ratings:
+Get every coffee with how often it was bought and its average rating:
 
 ```sql
-SELECT 
-    bean.id,
-    bean.brand,
-    bean.product,
-    bean.dateAdded,
-    bean.roastedDate,
-    bean.roastLevel,
-    notes.tag,
-    rating.person,
-    rating.rating
-FROM Bean bean
-LEFT JOIN BeanFlavorTag notes ON bean.id = notes.beanId
-LEFT JOIN BeanRating rating ON bean.id = rating.beanId
-WHERE bean.id = N;
+SELECT
+    Beans.brand,
+    Beans.product,
+    COUNT(Purchases.purchaseId) AS timesBought,
+    AVG(Purchases.rating) AS averageRating
+FROM Beans
+LEFT JOIN Purchases ON Purchases.beanId = Beans.beanId
+GROUP BY Beans.beanId;
 ```
 
-Returns one row per tag/rating combination — app code groups them into a single bean object with a list of tags and a map of person → rating.
+`AVG` skips purchases that have no rating.

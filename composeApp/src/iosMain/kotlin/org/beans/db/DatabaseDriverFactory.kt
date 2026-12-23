@@ -6,5 +6,14 @@ import org.beans.BeansAppDatabase
 
 actual class DatabaseDriverFactory {
     actual fun createDriver(): SqlDriver =
-        NativeSqliteDriver(BeansAppDatabase.Schema, "app.db")
+        NativeSqliteDriver(
+            schema = BeansAppDatabase.Schema,
+            name = "app.db",
+            // SQLite ignores foreign keys unless they are enabled per connection.
+            onConfiguration = { config ->
+                config.copy(
+                    extendedConfig = config.extendedConfig.copy(foreignKeyConstraints = true)
+                )
+            },
+        )
 }
