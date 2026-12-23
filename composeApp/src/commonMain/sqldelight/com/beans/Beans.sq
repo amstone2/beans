@@ -15,6 +15,9 @@ SELECT beanId, brand, product, roastLevel FROM Beans WHERE beanId = ?;
 selectByBrandAndProduct:
 SELECT beanId, brand, product, roastLevel FROM Beans WHERE brand = ? AND product = ?;
 
+selectBrand:
+SELECT brand FROM Beans WHERE brand = ? LIMIT 1;
+
 insert:
 INSERT INTO Beans (brand, product, roastLevel)
 VALUES (?, ?, ?);
@@ -31,3 +34,7 @@ UPDATE Beans SET roastLevel = ? WHERE beanId = ?;
 
 delete:
 DELETE FROM Beans WHERE beanId = ?;
+
+deleteIfNeverPurchased:
+DELETE FROM Beans
+WHERE beanId = :beanId AND NOT EXISTS (SELECT 1 FROM Purchases WHERE Purchases.beanId = :beanId);

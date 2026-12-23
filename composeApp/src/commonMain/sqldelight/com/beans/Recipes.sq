@@ -11,11 +11,12 @@ CREATE TABLE Recipes (
 
 CREATE INDEX recipesPurchaseId ON Recipes(purchaseId);
 
-selectByPurchaseId:
-SELECT recipeId, purchaseId, grindSize, temperatureC, gramsIn, gramsOut, seconds
+selectByBeanId:
+SELECT Recipes.*
 FROM Recipes
-WHERE purchaseId = ?
-ORDER BY recipeId DESC;
+JOIN Purchases ON Purchases.purchaseId = Recipes.purchaseId
+WHERE Purchases.beanId = ?
+ORDER BY Purchases.purchasedDate DESC, Purchases.purchaseId DESC, Recipes.recipeId DESC;
 
 insert:
 INSERT INTO Recipes (purchaseId, grindSize, temperatureC, gramsIn, gramsOut, seconds)

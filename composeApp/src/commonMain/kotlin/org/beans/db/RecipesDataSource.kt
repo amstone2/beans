@@ -6,44 +6,42 @@ import org.beans.BeansAppDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 
+/** The parts of a recipe that are typed in. Only the grind size is required. */
+data class RecipeInput(
+    val grindSize: Double,
+    val temperatureC: Double?,
+    val gramsIn: Double?,
+    val gramsOut: Double?,
+    val seconds: Long?
+)
+
 class RecipesDataSource(db: BeansAppDatabase) {
 
     private val recipes = db.recipesQueries
 
-    fun addRecipe(purchaseId: Long,
-                  grindSize: Double,
-                  temperatureC: Double?,
-                  gramsIn: Double?,
-                  gramsOut: Double?,
-                  seconds: Long?
-    ) {
+    fun addRecipe(purchaseId: Long, recipe: RecipeInput) {
         recipes.insert(
             purchaseId = purchaseId,
-            grindSize = grindSize,
-            temperatureC = temperatureC,
-            gramsIn = gramsIn,
-            gramsOut = gramsOut,
-            seconds = seconds,
+            grindSize = recipe.grindSize,
+            temperatureC = recipe.temperatureC,
+            gramsIn = recipe.gramsIn,
+            gramsOut = recipe.gramsOut,
+            seconds = recipe.seconds,
         )
     }
 
-    fun selectByPurchaseId(purchaseId: Long) =
-        recipes.selectByPurchaseId(purchaseId).asFlow().mapToList(Dispatchers.IO)
+    /** Every recipe for one coffee, starting with the ones on its newest purchase. */
+    fun selectByBeanId(beanId: Long) =
+        recipes.selectByBeanId(beanId).asFlow().mapToList(Dispatchers.IO)
 
-    fun updateRecipe(recipeId: Long,
-                     grindSize: Double,
-                     temperatureC: Double?,
-                     gramsIn: Double?,
-                     gramsOut: Double?,
-                     seconds: Long?
-    ) {
+    fun updateRecipe(recipeId: Long, recipe: RecipeInput) {
         recipes.update(
             recipeId = recipeId,
-            grindSize = grindSize,
-            temperatureC = temperatureC,
-            gramsIn = gramsIn,
-            gramsOut = gramsOut,
-            seconds = seconds,
+            grindSize = recipe.grindSize,
+            temperatureC = recipe.temperatureC,
+            gramsIn = recipe.gramsIn,
+            gramsOut = recipe.gramsOut,
+            seconds = recipe.seconds,
         )
     }
 

@@ -7,7 +7,7 @@ CREATE TABLE Notes (
 );
 
 selectByBeanId:
-SELECT tag FROM Notes WHERE beanId = ?;
+SELECT tag FROM Notes WHERE beanId = ? ORDER BY noteId;
 
 insert:
 INSERT INTO Notes (beanId, tag) VALUES (?, ?);

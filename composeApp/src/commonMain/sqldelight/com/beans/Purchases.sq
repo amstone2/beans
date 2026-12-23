@@ -9,19 +9,18 @@ CREATE TABLE Purchases (
 
 CREATE INDEX purchasesBeanId ON Purchases(beanId);
 
-selectAllWithBean:
+selectBeanSummaries:
 SELECT
-    Purchases.purchaseId,
-    Purchases.beanId,
+    Beans.beanId,
     Beans.brand,
     Beans.product,
     Beans.roastLevel,
-    Purchases.purchasedDate,
-    Purchases.roastedDate,
-    Purchases.rating
+    COUNT(*) AS timesPurchased,
+    MAX(Purchases.purchasedDate) AS lastPurchasedDate,
+    AVG(Purchases.rating) AS averageRating
 FROM Purchases
 JOIN Beans ON Beans.beanId = Purchases.beanId
-ORDER BY Purchases.purchasedDate DESC, Purchases.purchaseId DESC;
+GROUP BY Beans.beanId;
 
 selectByBeanId:
 SELECT purchaseId, beanId, purchasedDate, roastedDate, rating

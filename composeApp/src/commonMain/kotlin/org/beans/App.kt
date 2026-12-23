@@ -4,7 +4,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import org.beans.ui.AddBeanDialogButton
+import org.beans.ui.AddPurchaseButton
 import org.beans.ui.BeansList
 import org.beans.ui.CoffeeTheme
 
@@ -12,7 +12,7 @@ import org.beans.ui.CoffeeTheme
 fun App(beansAppDatabase: BeansAppDatabase) {
     CoffeeTheme(darkTheme = isSystemInDarkTheme()) {
         Scaffold(
-            floatingActionButton = { AddBeanDialogButton(beansAppDatabase) },
+            floatingActionButton = { AddPurchaseButton(beansAppDatabase) },
             floatingActionButtonPosition = FabPosition.EndOverlay
         ) { innerPadding ->
             BeansList(beansAppDatabase, innerPadding)
