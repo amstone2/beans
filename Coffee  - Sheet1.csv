@@ -1,5 +1,5 @@
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-,Date Added,Roasted,Brand,Product ,Roast,Notes,Used For,Rating Alex,Rating Alanna,,Date,Brand,Product,Grinder Setting,Wanted Grams out,Grams In,Grams Out,Time,Notes,,Cup,Quantity ,Column 3,,Date,Brand,Product,Fineness,Grams ,Grounds Intensity
+,Date Added,Roasted,Brand,Product ,Roast,Notes,Used For,Rating Alex,Rating Alanna,,Date,Brand,Product,Grinder Setting,Wanted Grams out,Grams In,Grams Out,Time,Notes,Temp,Cup,Quantity ,Column 3,,Date,Brand,Product,Fineness,Grams ,Grounds Intensity
 ,4/6/2024,n/a,new holland coffee,rwanda,medium,"balanced, sweet, lime, caramel",espresso,2/10,,,4/6/2024,new holland coffee,rwanda,18,19.5 g,,,30 s,,,dark blue,150 ml,6,,6/13/2024,wonderstate,driftless,50,23,6/10
 ,5/12/2024,n/a,volcano,the mount blend,medium,"hazelnut, toffee, dark chocolate, plum",espresso,8/10,,,4/7/2024,new holland coffee,rwanda,19,19.4 g,,,29 s,,,light blue,,,,8/13/2024,necessary coffee,blend,65,22,1/10
 ,5/17/2024,n/a,volcano,sombra,medium,"caramel, nougat, milk chocolate",espresso,8/10,,,4/8/2024,new holland coffee,rwanda,19,19.6 g,,,28 s,,,cortado,,,,8/14/2024,necessary coffee,blend,67,23,1/10
@@ -77,12 +77,12 @@
 ,4/29/2026,4/24/2026,passangers,stowaway,light,"floral, browning sugars, cocoa",,7/10,,,4/22/2025,intelligenstsia,black cat,11,17.0 g,,31.8 g,28 s,,,,,,,,,,,,
 ,5/16/2026,4/29/2026,oslo,golden tree,dark,"apricot, bakers chocolate, honey",,9/10,8/10,,5/3/2025,elementary coffee,espresso blend,8,17.0 g,36.0 g,36.2 g,26 s,,,,,,,,,,,,
 ,5/16/2026,4/29/2026,oslo,thor,dark,"bittersweet chocolate, raw sugar, plum",,,,,5/3/2025,elementary coffee,espresso blend,8,17.0 g,40.0 g,40.8 g,22 s,,,,,,,,,,,,
-,,,,,,,,,,,5/4/2025,elementary coffee,espresso blend,7,17.0 g,40.0 g,38.0 g,41 s,,,,,,,,,,,,
-,,,,,,,,,,,5/4/2025,elementary coffee,espresso blend,8,17.0 g,40.0 g,43.3 g,26 s,,,,,,,,,,,,
-,,,,,,,,,,,5/9/2025,elementary coffee,espresso blend,8,17.0 g,40.0 g,39.9 g,26 s,,,,,,,,,,,,
-,,,,,,,,,,,5/9/2025,lavazza,super crema,8,17.0 g,34.0 g,30.0 g,45 s,,,,,,,,,,,,
-,,,,,,,,,,,5/9/2025,lavazza,super crema,10,17.0 g,34.0 g,35.2 g,22 s,,,,,,,,,,,,
-,,,,,,,,,,,5/9/2025,lavazza,super crema,9,16.5 g,34.0 g,34.1 g,23 s,,,,,,,,,,,,
+,11/5/2026,,oslo,thor,dark,"bittersweet chocolate, raw sugar, plum",,,,,5/4/2025,elementary coffee,espresso blend,7,17.0 g,40.0 g,38.0 g,41 s,,,,,,,,,,,,
+,11/5/2026,,oslo,golden tree,dark,"apricot, bakers chocolate, honey",,,,,5/4/2025,elementary coffee,espresso blend,8,17.0 g,40.0 g,43.3 g,26 s,,,,,,,,,,,,
+,11/5/2026,,oslo,odin,dark,"orange zest, chocolate, black cherry",,,,,5/9/2025,elementary coffee,espresso blend,8,17.0 g,40.0 g,39.9 g,26 s,,,,,,,,,,,,
+,11/5/2026,,oslo,freya,dark,"caramel, raw cocao, vanilla",,,,,5/9/2025,lavazza,super crema,8,17.0 g,34.0 g,30.0 g,45 s,,,,,,,,,,,,
+,12/20/2026,,passangers,holiday coffee,,"plum, cranberry, baking spices",,,,,5/9/2025,lavazza,super crema,10,17.0 g,34.0 g,35.2 g,22 s,,,,,,,,,,,,
+,12/23/2026,12/2/2026,necessary coffee,india,medium,"dark chocolate, sesame",,,,,5/9/2025,lavazza,super crema,9,16.5 g,34.0 g,34.1 g,23 s,,,,,,,,,,,,
 ,,,,,,,,,,,5/18/2025,ceremony,antithesis,9,17.0 g,34.0 g,34.4 g,31 s,,,,,,,,,,,,
 ,,,,,,,,,,,5/18/2025,ceremony,antithesis,10,17.0 g,38.0 g,37.0 g,22 s,,,,,,,,,,,,
 ,,,,,,,,,,,5/18/2025,ceremony,antithesis,10,17.0 g,42.5 g,41.7 g,27 s,,,,,,,,,,,,
@@ -149,3 +149,4 @@
 ,,,,,,,,,,,12/9/2025,black fox coffee,las oerlitas,13,18.0 g,54.0 g,55.7 g,23 s,,,,,,,,,,,,
 ,,,,,,,,,,,12/9/2025,black fox coffee,las oerlitas,11.5,18.0 g,54.0 g,55.0 g,?,,,,,,,,,,,,
 ,,,,,,,,,,,12/9/2025,black fox coffee,las oerlitas,11.5,18.0 g,54.0 g,52.7 g,26 s,,,,,,,,,,,,
+,,,,,,,,,,,12/23/2026,passangers,holiday coffee,10.5,18.0 g,,36.0 g,30 s,,93 C,,,,,,,,,,

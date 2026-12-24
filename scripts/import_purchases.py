@@ -38,13 +38,14 @@ DATE_ADDED, ROASTED, BRAND, PRODUCT, ROAST, NOTES, _USED_FOR, RATING_ALEX = rang
 PULL_DATE, PULL_BRAND, PULL_PRODUCT, PULL_GRIND = range(11, 15)
 # These two headers are wrong in the sheet: "Wanted Grams out" holds the dose that went in,
 # and "Grams In" holds the target output.
-PULL_GRAMS_IN, _PULL_TARGET_OUT, PULL_GRAMS_OUT, PULL_TIME = range(15, 19)
+PULL_GRAMS_IN, _PULL_TARGET_OUT, PULL_GRAMS_OUT, PULL_TIME, _PULL_NOTES, PULL_TEMPERATURE = range(15, 21)
 EXPECTED_HEADERS = {
     DATE_ADDED: "Date Added", ROASTED: "Roasted", BRAND: "Brand", PRODUCT: "Product",
     ROAST: "Roast", NOTES: "Notes", RATING_ALEX: "Rating Alex",
     PULL_DATE: "Date", PULL_BRAND: "Brand", PULL_PRODUCT: "Product",
     PULL_GRIND: "Grinder Setting", PULL_GRAMS_IN: "Wanted Grams out",
     PULL_GRAMS_OUT: "Grams Out", PULL_TIME: "Time",
+    PULL_TEMPERATURE: "Temp",
 }
 UNKNOWN = {"", "n/a", "lost", "?"}
 
@@ -126,7 +127,7 @@ def read_purchases(rows):
 def read_pulls(rows):
     pulls = []
     for number, row in rows:
-        if not any(cell.strip() for cell in row[PULL_DATE:PULL_TIME + 1]):
+        if not any(cell.strip() for cell in row[PULL_DATE:PULL_TEMPERATURE + 1]):
             continue
         try:
             seconds = parse_number(row[PULL_TIME], "s")
@@ -135,6 +136,7 @@ def read_pulls(rows):
                 "brand": clean(row[PULL_BRAND]),
                 "product": clean(row[PULL_PRODUCT]),
                 "grind": parse_number(row[PULL_GRIND]),
+                "temperature": parse_number(row[PULL_TEMPERATURE], "C"),
                 "grams_in": parse_number(row[PULL_GRAMS_IN], "g"),
                 "grams_out": parse_number(row[PULL_GRAMS_OUT], "g"),
                 "seconds": None if seconds is None else int(seconds),
@@ -162,15 +164,18 @@ def find_purchase(db, pull):
 
 def load_pulls(db, pulls):
     # Count identical recipes, because the sheet can hold the same pull twice.
-    existing = Counter(db.execute("SELECT purchaseId, grindSize, gramsIn, gramsOut, seconds FROM Recipes"))
+    existing = Counter(db.execute(
+        "SELECT purchaseId, grindSize, temperatureC, gramsIn, gramsOut, seconds FROM Recipes"))
     added = 0
     for pull in pulls:
-        recipe = (find_purchase(db, pull), pull["grind"], pull["grams_in"], pull["grams_out"], pull["seconds"])
+        recipe = (find_purchase(db, pull), pull["grind"], pull["temperature"],
+                  pull["grams_in"], pull["grams_out"], pull["seconds"])
         if existing[recipe] > 0:
             existing[recipe] -= 1
             continue
         db.execute(
-            "INSERT INTO Recipes (purchaseId, grindSize, gramsIn, gramsOut, seconds) VALUES (?, ?, ?, ?, ?)", recipe)
+            "INSERT INTO Recipes (purchaseId, grindSize, temperatureC, gramsIn, gramsOut, seconds)"
+            " VALUES (?, ?, ?, ?, ?, ?)", recipe)
         added += 1
     return added
 

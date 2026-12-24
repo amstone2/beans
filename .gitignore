@@ -10,3 +10,4 @@ xcuserdata/
 DerivedData/
 Pods/
 .build/
+iosApp/Configuration/Local.xcconfig
