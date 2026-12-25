@@ -19,9 +19,9 @@ class RecipesDataSource(db: BeansAppDatabase) {
 
     private val recipes = db.recipesQueries
 
-    fun addRecipe(purchaseId: Long, recipe: RecipeInput) {
+    fun addRecipe(bagId: Long, recipe: RecipeInput) {
         recipes.insert(
-            purchaseId = purchaseId,
+            bagId = bagId,
             grindSize = recipe.grindSize,
             temperatureC = recipe.temperatureC,
             gramsIn = recipe.gramsIn,
@@ -30,9 +30,9 @@ class RecipesDataSource(db: BeansAppDatabase) {
         )
     }
 
-    /** Every recipe for one coffee, starting with the ones on its newest purchase. */
-    fun selectByBeanId(beanId: Long) =
-        recipes.selectByBeanId(beanId).asFlow().mapToList(Dispatchers.IO)
+    /** Every recipe for one coffee, starting with the ones on its newest bag. */
+    fun selectByCoffeeId(coffeeId: Long) =
+        recipes.selectByCoffeeId(coffeeId).asFlow().mapToList(Dispatchers.IO)
 
     fun updateRecipe(recipeId: Long, recipe: RecipeInput) {
         recipes.update(

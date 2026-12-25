@@ -1,0 +1,19 @@
+CREATE TABLE FlavorNotes (
+    flavorNoteId INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    coffeeId INTEGER NOT NULL,
+    flavor TEXT NOT NULL,
+    FOREIGN KEY (coffeeId) REFERENCES Coffees(coffeeId) ON DELETE CASCADE,
+    UNIQUE(coffeeId, flavor)
+);
+
+selectByCoffeeId:
+SELECT flavor FROM FlavorNotes WHERE coffeeId = ? ORDER BY flavorNoteId;
+
+insert:
+INSERT INTO FlavorNotes (coffeeId, flavor) VALUES (?, ?);
+
+deleteByFlavorNoteId:
+DELETE FROM FlavorNotes WHERE flavorNoteId = ?;
+
+deleteByCoffeeId:
+DELETE FROM FlavorNotes WHERE coffeeId = ?;

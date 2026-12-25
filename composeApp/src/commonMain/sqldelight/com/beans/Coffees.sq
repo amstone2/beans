@@ -1,0 +1,40 @@
+CREATE TABLE Coffees (
+    coffeeId INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    roaster TEXT NOT NULL COLLATE NOCASE,
+    name TEXT NOT NULL COLLATE NOCASE,
+    roastLevel TEXT,
+    UNIQUE(roaster, name)
+);
+
+selectAll:
+SELECT coffeeId, roaster, name, roastLevel FROM Coffees;
+
+selectById:
+SELECT coffeeId, roaster, name, roastLevel FROM Coffees WHERE coffeeId = ?;
+
+selectByRoasterAndName:
+SELECT coffeeId, roaster, name, roastLevel FROM Coffees WHERE roaster = ? AND name = ?;
+
+selectRoaster:
+SELECT roaster FROM Coffees WHERE roaster = ? LIMIT 1;
+
+insert:
+INSERT INTO Coffees (roaster, name, roastLevel)
+VALUES (?, ?, ?);
+
+update:
+UPDATE Coffees SET
+    roaster = ?,
+    name = ?,
+    roastLevel = ?
+WHERE coffeeId = ?;
+
+updateRoastLevel:
+UPDATE Coffees SET roastLevel = ? WHERE coffeeId = ?;
+
+delete:
+DELETE FROM Coffees WHERE coffeeId = ?;
+
+deleteIfNoBags:
+DELETE FROM Coffees
+WHERE coffeeId = :coffeeId AND NOT EXISTS (SELECT 1 FROM Bags WHERE Bags.coffeeId = :coffeeId);

@@ -1,25 +1,25 @@
 CREATE TABLE Recipes (
     recipeId INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    purchaseId INTEGER NOT NULL,
+    bagId INTEGER NOT NULL,
     grindSize REAL NOT NULL,
     temperatureC REAL,
     gramsIn REAL,
     gramsOut REAL,
     seconds INTEGER,
-    FOREIGN KEY (purchaseId) REFERENCES Purchases(purchaseId) ON DELETE CASCADE
+    FOREIGN KEY (bagId) REFERENCES Bags(bagId) ON DELETE CASCADE
 );
 
-CREATE INDEX recipesPurchaseId ON Recipes(purchaseId);
+CREATE INDEX recipesBagId ON Recipes(bagId);
 
-selectByBeanId:
+selectByCoffeeId:
 SELECT Recipes.*
 FROM Recipes
-JOIN Purchases ON Purchases.purchaseId = Recipes.purchaseId
-WHERE Purchases.beanId = ?
-ORDER BY Purchases.purchasedDate DESC, Purchases.purchaseId DESC, Recipes.recipeId DESC;
+JOIN Bags ON Bags.bagId = Recipes.bagId
+WHERE Bags.coffeeId = ?
+ORDER BY Bags.boughtDate DESC, Bags.bagId DESC, Recipes.recipeId DESC;
 
 insert:
-INSERT INTO Recipes (purchaseId, grindSize, temperatureC, gramsIn, gramsOut, seconds)
+INSERT INTO Recipes (bagId, grindSize, temperatureC, gramsIn, gramsOut, seconds)
 VALUES (?, ?, ?, ?, ?, ?);
 
 update:
