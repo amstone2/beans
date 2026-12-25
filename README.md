@@ -24,6 +24,17 @@ Then hit Run in Xcode.
 
 Most day-to-day code lives in `composeApp/src/commonMain/`.
 
+## Loading the coffee sheet
+
+Open the app once so its database exists, then load the bags, ratings, notes and espresso pulls from `Coffee  - Sheet1.csv`:
+
+```bash
+python3 scripts/import_sheet.py --ios
+python3 scripts/import_sheet.py --android
+```
+
+It only adds what is missing, so it is safe to run again.
+
 ## Docs
 
 - [Setup](docs/setup.md) — environment variables, IDE setup, troubleshooting

@@ -1,4 +1,4 @@
-package org.beans.ui
+package org.beans.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -19,6 +19,11 @@ private val CoffeeLightColorScheme = lightColorScheme(
     onSurface = Color(0xFF2C1810),
     surfaceVariant = Color(0xFFEDE0D4),
     onSurfaceVariant = Color(0xFF2C1810),
+    secondaryContainer = Color(0xFFE8D5C4),
+    onSecondaryContainer = Color(0xFF2C1810),
+    surfaceContainerHigh = Color(0xFFF3E7DB),
+    surfaceContainerHighest = Color(0xFFF3E7DB),
+    outlineVariant = Color(0xFFCBB5A3),
 )
 
 private val CoffeeDarkColorScheme = darkColorScheme(
@@ -34,6 +39,11 @@ private val CoffeeDarkColorScheme = darkColorScheme(
     onSurface = Color(0xFFF5EDE4),
     surfaceVariant = Color(0xFF3E2C24),
     onSurfaceVariant = Color(0xFFF5EDE4),
+    secondaryContainer = Color(0xFF5C4233),
+    onSecondaryContainer = Color(0xFFFFF8F0),
+    surfaceContainerHigh = Color(0xFF33251F),
+    surfaceContainerHighest = Color(0xFF33251F),
+    outlineVariant = Color(0xFF5C4A40),
 )
 
 @Composable

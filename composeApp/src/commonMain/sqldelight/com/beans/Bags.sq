@@ -1,0 +1,39 @@
+CREATE TABLE Bags (
+    bagId INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    coffeeId INTEGER NOT NULL,
+    boughtDate TEXT NOT NULL,
+    roastedDate TEXT,
+    rating INTEGER CHECK(rating >= 0 AND rating <= 10),
+    FOREIGN KEY (coffeeId) REFERENCES Coffees(coffeeId) ON DELETE CASCADE
+);
+
+CREATE INDEX bagsCoffeeId ON Bags(coffeeId);
+
+selectCoffeeSummaries:
+SELECT
+    Coffees.coffeeId,
+    Coffees.roaster,
+    Coffees.name,
+    Coffees.roastLevel,
+    COUNT(*) AS timesBought,
+    MAX(Bags.boughtDate) AS lastBoughtDate,
+    AVG(Bags.rating) AS averageRating
+FROM Bags
+JOIN Coffees ON Coffees.coffeeId = Bags.coffeeId
+GROUP BY Coffees.coffeeId;
+
+selectByCoffeeId:
+SELECT bagId, coffeeId, boughtDate, roastedDate, rating
+FROM Bags
+WHERE coffeeId = ?
+ORDER BY boughtDate DESC, bagId DESC;
+
+insert:
+INSERT INTO Bags (coffeeId, boughtDate, roastedDate, rating)
+VALUES (?, ?, ?, ?);
+
+updateRating:
+UPDATE Bags SET rating = ? WHERE bagId = ?;
+
+delete:
+DELETE FROM Bags WHERE bagId = ?;
